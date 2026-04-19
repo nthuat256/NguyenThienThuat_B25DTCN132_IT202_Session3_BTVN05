@@ -1,0 +1,28 @@
+CREATE TABLE CART_ITEMS (
+    CartItemID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT,
+    ProductID INT,
+    Quantity INT,
+    AddedDate DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO CART_ITEMS (UserID, ProductID, Quantity) VALUES
+(1, 101, 2),
+(1, 102, 1),
+(2, 101, 3),
+(2, 103, 5); 
+
+UPDATE CART_ITEMS
+SET Quantity = Quantity + 1
+WHERE UserID = 1 AND ProductID = 101;
+
+SELECT *
+FROM CART_ITEMS
+WHERE UserID = 1;
+
+UPDATE CART_ITEMS
+SET Quantity = 5
+WHERE UserID = 1 AND ProductID = 102
+  AND 5 > 0;
+
+DELETE FROM CART_ITEMS
+WHERE UserID = 1 AND ProductID = 101;
